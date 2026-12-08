@@ -9,7 +9,9 @@ yanked = "deny"
 ignore = [
     { id = "RUSTSEC-2023-0071", reason = "rsa is pulled in by openidconnect for public-key ID-token signature verification; the vulnerable PKCS#1 v1.5 decryption path is not exposed. Mitigations: trusted issuer allowlist, HTTPS-only discovery, short token lifetimes, JWKS signature verification. Track upstream replacement." },
     { id = "RUSTSEC-2024-0436", reason = "paste is an unmaintained build-time proc-macro dependency of Boa (the JS sandbox). It is not runtime-reachable and has no known vulnerability. Track Boa releases and remove when upstream replaces it." },
-    { id = "RUSTSEC-2026-0459", reason = "Transitive via sqlx 0.8 libsqlite3-sys 0.30.1 (bundled SQLite < 3.54). DoOnce only opens its own trusted database files; the attack needs a less-trusted party to plant a crafted -wal sibling. Track sqlx 0.9 migration." },
+    { id = "RUSTSEC-2026-0459", reason = "Transitive via sqlx 0.8 libsqlite3-sys 0.30.1 (bundled SQLite < 3.54). DoOnce only opens its own trusted database files; the attack needs a less-trusted party to plant a crafted -wal sibling. sqlx 0.9.1 still pins libsqlite3-sys 0.30.1, so upgrading sqlx does not clear this; track a sqlx release with libsqlite3-sys >= 0.39." },
+    { id = "RUSTSEC-2026-0543", reason = "chrono is flagged unmaintained with no vulnerability; it is used for timestamps and cron scheduling throughout the workspace and has no drop-in replacement. Track migration to jiff." },
+    { id = "RUSTSEC-2026-0555", reason = "chrono-tz is flagged unmaintained with no vulnerability; used only for schedule time zones alongside chrono. Migrate together with chrono." },
 ]
 
 [licenses]

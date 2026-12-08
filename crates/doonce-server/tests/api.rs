@@ -10,7 +10,6 @@ use doonce_server::session;
 use doonce_server::state::AppState;
 use doonce_store::{Database, repo};
 use serde_json::{Value, json};
-use totp_rs::{Algorithm, Secret, TOTP};
 use tower::ServiceExt;
 
 struct TestApp {
@@ -126,23 +125,6 @@ async fn call_cookie(
     request(app, method, &format!("/api/v1{path}"), headers, body).await
 }
 
-async fn call_scim(
-    app: &TestApp,
-    method: &str,
-    path: &str,
-    token: &str,
-    body: Option<Value>,
-) -> (StatusCode, Value) {
-    request(
-        app,
-        method,
-        &format!("/scim/v2{path}"),
-        vec![("authorization", format!("Bearer {token}"))],
-        body,
-    )
-    .await
-}
-
 async fn create_browser_session(app: &TestApp, mfa_verified: bool) -> (String, String) {
     let token = session::random_token();
     let csrf = session::random_token();
@@ -161,21 +143,6 @@ async fn create_browser_session(app: &TestApp, mfa_verified: bool) -> (String, S
     .await
     .expect("session");
     (token, csrf)
-}
-
-fn current_code(secret: &str) -> String {
-    let secret = Secret::Encoded(secret.to_string());
-    let totp = TOTP::new(
-        Algorithm::SHA1,
-        6,
-        1,
-        30,
-        secret.to_bytes().expect("secret bytes"),
-        Some("DoOnce".to_string()),
-        "owner@test".to_string(),
-    )
-    .expect("totp");
-    totp.generate_current().expect("code")
 }
 
 fn workflow() -> Value {

@@ -15,9 +15,15 @@ pub enum BrowserError {
     #[error("io error: {0}")]
     Io(#[from] std::io::Error),
     #[error("websocket error: {0}")]
-    WebSocket(#[from] tokio_tungstenite::tungstenite::Error),
+    WebSocket(Box<tokio_tungstenite::tungstenite::Error>),
     #[error("invalid CDP endpoint: {0}")]
     Endpoint(String),
+}
+
+impl From<tokio_tungstenite::tungstenite::Error> for BrowserError {
+    fn from(err: tokio_tungstenite::tungstenite::Error) -> Self {
+        BrowserError::WebSocket(Box::new(err))
+    }
 }
 
 impl BrowserError {

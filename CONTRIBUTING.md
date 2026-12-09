@@ -5,6 +5,11 @@ auditability and backward compatibility.
 
 ## Before you start
 
+- Read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+- Use the issue forms in `.github/ISSUE_TEMPLATE/` (bug report, feature
+  request, question) when opening an issue.
+- Report security vulnerabilities privately as described in
+  [SECURITY.md](SECURITY.md), never in a public issue.
 - Read `docs/adr/` and `docs/security/threat-model.md`.
 - For a new feature, open an ADR/RFC describing the threat model, data flow,
   API changes and test plan.

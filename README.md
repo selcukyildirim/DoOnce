@@ -13,6 +13,10 @@ hybrid SaaS, with tenant isolation, RBAC, SSO and tamper-evident audit logs.
 - Targets SOC 2 Type II, ISO 27001, GDPR, KVKK, HIPAA and PCI-DSS. Cardholder
   data is never stored; PHI requires an isolated data plane.
 
+**Try it in one command:** `cd examples && docker compose up`. The ready-made
+workflow gallery in [`examples/`](examples/) covers form filling, report download
+and data extraction. Each example comes with its own short README.
+
 ---
 
 ## Table of contents
